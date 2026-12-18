@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Search, Newspaper, X } from 'lucide-react';
+import { Search, Newspaper, X, Plus } from 'lucide-react';
 import { setSearchQuery } from '../redux/slices/postSlice';
 
-export default function Header() {
+export default function Header({ onOpenAddModal }) {
   const dispatch = useDispatch();
   const { searchQuery } = useSelector((state) => state.posts);
   const [inputValue, setInputValue] = useState(searchQuery);
@@ -34,27 +34,37 @@ export default function Header() {
           </div>
         </div>
 
-        <div className="input-group" style={{ maxWidth: '320px' }}>
-          <span className="input-group-text bg-light border-end-0">
-            <Search size={16} className="text-muted" />
-          </span>
-          <input
-            type="text"
-            className="form-control bg-light border-start-0"
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            placeholder="Search posts..."
-          />
-          {inputValue && (
-            <button
-              className="btn btn-outline-secondary"
-              type="button"
-              onClick={() => setInputValue('')}
-              aria-label="Clear search"
-            >
-              <X size={16} />
-            </button>
-          )}
+        <div className="d-flex align-items-center gap-2">
+          <div className="input-group" style={{ maxWidth: '280px' }}>
+            <span className="input-group-text bg-light border-end-0">
+              <Search size={16} className="text-muted" />
+            </span>
+            <input
+              type="text"
+              className="form-control bg-light border-start-0"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              placeholder="Search posts..."
+            />
+            {inputValue && (
+              <button
+                className="btn btn-outline-secondary"
+                type="button"
+                onClick={() => setInputValue('')}
+                aria-label="Clear search"
+              >
+                <X size={16} />
+              </button>
+            )}
+          </div>
+
+          <button
+            onClick={onOpenAddModal}
+            className="btn btn-dark d-flex align-items-center gap-1 text-nowrap"
+          >
+            <Plus size={16} />
+            New Post
+          </button>
         </div>
       </div>
     </header>

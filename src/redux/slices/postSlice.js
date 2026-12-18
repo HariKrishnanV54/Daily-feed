@@ -89,6 +89,20 @@ const postSlice = createSlice({
         state.commentsStatus = 'idle';
       }
     },
+    addPost: (state, action) => {
+      const { title, body, tags } = action.payload;
+      const newPost = {
+        id: Date.now(),
+        title,
+        body,
+        tags: tags.length > 0 ? tags : ['general'],
+        reactions: { likes: 0, dislikes: 0 },
+        views: 0,
+        userId: 1,
+      };
+      state.items.unshift(newPost);
+      state.total += 1;
+    },
     toggleReaction: (state, action) => {
       const { postId, type } = action.payload; // type: 'like' | 'dislike'
       const prev = state.userReactions[postId];
@@ -155,6 +169,7 @@ export const {
   setSelectedTag,
   setPage,
   setSelectedPost,
+  addPost,
   toggleReaction,
 } = postSlice.actions;
 

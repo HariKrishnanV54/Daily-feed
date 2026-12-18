@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { fetchPosts, fetchTags, setPage } from './redux/slices/postSlice';
@@ -6,9 +6,11 @@ import Header from './components/Header';
 import TagFilter from './components/TagFilter';
 import PostCard from './components/PostCard';
 import PostModal from './components/PostModal';
+import AddPostModal from './components/AddPostModal';
 
 export default function App() {
   const dispatch = useDispatch();
+  const [showAddModal, setShowAddModal] = useState(false);
   const { items, total, status, error, page, limit, searchQuery, selectedTag } =
     useSelector((state) => state.posts);
 
@@ -31,7 +33,7 @@ export default function App() {
 
   return (
     <div className="min-vh-100 bg-light text-dark">
-      <Header />
+      <Header onOpenAddModal={() => setShowAddModal(true)} />
 
       <main className="container pb-5">
         <TagFilter />
@@ -94,6 +96,10 @@ export default function App() {
       </main>
 
       <PostModal />
+      <AddPostModal
+        show={showAddModal}
+        onClose={() => setShowAddModal(false)}
+      />
     </div>
   );
 }
